@@ -472,6 +472,4 @@ MIT License — see [LICENSE](LICENSE)
 
 <p align="center">
   Made with ❤️ for cardiovascular health research
-</p>#   C I   t r i g g e r 
- 
- 
+</p>
