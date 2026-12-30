@@ -7,6 +7,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from . import __version__, config
 from .predictor import ModelNotFoundError, Predictor
@@ -74,3 +75,8 @@ def predict(patient: PatientFeatures, explain: bool = True):
 def predict_batch(req: BatchRequest):
     preds = _model().predict_many(req.patients)
     return BatchResponse(count=len(preds), predictions=preds)
+
+
+# Serve styles.css / app.js referenced by index.html. Mounted LAST so the API routes
+# above (and /docs) take precedence; "/" itself is handled by index() above.
+app.mount("/", StaticFiles(directory=STATIC), name="static")
