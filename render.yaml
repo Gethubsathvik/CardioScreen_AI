@@ -1,0 +1,8 @@
+# Render Blueprint: builds the Dockerfile and serves the app on a free instance.
+services:
+  - type: web
+    name: cardioscreen-ai
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true

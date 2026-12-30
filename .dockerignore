@@ -1,0 +1,10 @@
+.git
+.github
+.codesandbox
+.devcontainer
+__pycache__
+*.pyc
+.pytest_cache
+models
+legacy
+docs/archive
